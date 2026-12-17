@@ -1,6 +1,6 @@
 # Запуск «Библиотеки» в 1С
 
-Проект находится в `/Users/whqr/Desktop/1c-Course`. Платформа для проверки — учебная версия 1С:Предприятия **8.3.27.1688** для macOS.
+Перед первым запуском и после восстановления старой выгрузки [обновите права на разделы](README.md). Для отдельной копии сохраните переменную `COURSE_1C_BASE` с путём к этой копии при обновлении. Платформа для проверки — учебная версия 1С:Предприятия **8.3.27.1688** для macOS.
 
 | Путь | Содержимое |
 |---|---|
@@ -79,7 +79,8 @@ course_demo_copy=$(mktemp -d)
 COURSE_1C_BASE="$course_demo_copy" ./scripts/1c create /Out "$PWD/logs/create-demo-copy.log"
 COURSE_1C_BASE="$course_demo_copy" ./scripts/1c designer \
   /RestoreIB "$PWD/backups/coursework-final.dt" /Out "$PWD/logs/restore-demo-copy.log"
-COURSE_1C_BASE="$course_demo_copy" ./scripts/1c enterprise /N librarian
+COURSE_1C_BASE="$course_demo_copy" ./scripts/check-config "sections-$(date +%s)" /N admin &&
+  COURSE_1C_BASE="$course_demo_copy" ./scripts/1c enterprise /N librarian
 ```
 
 Через графический интерфейс используйте **Administration → Restore infobase** в Конфигураторе пустой копии. Выбирайте `backups/coursework-final.dt` и проверяйте путь открытой базы перед восстановлением.

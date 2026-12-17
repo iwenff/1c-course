@@ -31,6 +31,34 @@
     </right>
   </object>
   <object>
+    <name>Subsystem.Фонд</name>
+    <right>
+      <name>View</name>
+      <value>true</value>
+    </right>
+  </object>
+  <object>
+    <name>Subsystem.Обслуживание</name>
+    <right>
+      <name>View</name>
+      <value>true</value>
+    </right>
+  </object>
+  <object>
+    <name>Subsystem.БизнесПроцессы</name>
+    <right>
+      <name>View</name>
+      <value>true</value>
+    </right>
+  </object>
+  <object>
+    <name>Subsystem.Отчеты</name>
+    <right>
+      <name>View</name>
+      <value>true</value>
+    </right>
+  </object>
+  <object>
     <name>Catalog.Книги</name>
     <right>
       <name>Read</name>
